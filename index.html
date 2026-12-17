@@ -56,16 +56,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:20p
 .badge span{font-size:12px}
 
 .videos{background:var(--blue)}
-.reel{display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:min(270px,74vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:4px max(20px,calc((100vw - 1410px)/2)) 18px;justify-content:safe center;scrollbar-width:thin}
 .phone{scroll-snap-align:center}
 .screen{position:relative;aspect-ratio:9/16;border-radius:30px;border:6px solid #fff;overflow:hidden;background:var(--pink);
   display:grid;place-items:center;box-shadow:0 14px 34px #3b1f1c1c}
 .screen video{width:100%;height:100%;object-fit:cover}
-.screen .ph{text-align:center;padding:18px}
-.screen .ph i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:#fff}
-.screen .ph i::before{content:"";border-left:16px solid var(--brown);border-block:10px solid transparent;margin-left:5px}
-.screen .ph span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
 .phone h3{margin-top:14px;text-align:center;font-size:18px}
 .phone p{text-align:center;font-size:12.5px;line-height:1.45;margin-top:4px}
 
@@ -79,7 +75,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:20p
 
 .for{background:var(--pink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.for .tile b{font:400 58px/.8 var(--script)}
 
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:930px;margin-inline:auto}
 .case{background:#fff;padding:12px 12px 22px;border-radius:6px;box-shadow:0 14px 34px #3b1f1c14;transition:transform .3s}
@@ -191,10 +186,10 @@ fieldset{border:0}
   <div class="wrap">
     <div class="head"><h2>Тобі до нас, <span class="s">якщо</span></h2></div>
     <div class="grid2">
-      <div class="tile"><b>I</b><h3>Ти хочеш онлайн-професію</h3><p>Працюєш у наймі або сидиш у декреті й хочеш свої гроші та свій графік. Досвід не потрібен.</p></div>
-      <div class="tile"><b>II</b><h3>Ти вже монтуєш, але за копійки</h3><p>Замовлення то є, то тиша, а піднімати ціну страшно. Покажемо, за що платять більше.</p></div>
-      <div class="tile"><b>III</b><h3>Ти SMM або контент-креаторка</h3><p>Додаєш до своїх послуг навичку, яка одразу збільшує твій чек.</p></div>
-      <div class="tile"><b>IV</b><h3>Ти експертка або ведеш блог</h3><p>Монтуватимеш собі рілс, які приносять підписників і клієнтів без витрат на рекламу.</p></div>
+      <div class="tile"><b>1</b><h3>Ти хочеш онлайн-професію</h3><p>Працюєш у наймі або сидиш у декреті й хочеш свої гроші та свій графік. Досвід не потрібен.</p></div>
+      <div class="tile"><b>2</b><h3>Ти вже монтуєш, але за копійки</h3><p>Замовлення то є, то тиша, а піднімати ціну страшно. Покажемо, за що платять більше.</p></div>
+      <div class="tile"><b>3</b><h3>Ти SMM або контент-креаторка</h3><p>Додаєш до своїх послуг навичку, яка одразу збільшує твій чек.</p></div>
+      <div class="tile"><b>4</b><h3>Ти експертка або ведеш блог</h3><p>Монтуватимеш собі рілс, які приносять підписників і клієнтів без витрат на рекламу.</p></div>
     </div>
   </div>
 </section>
@@ -316,23 +311,21 @@ fieldset{border:0}
 </dialog>
 
 <script>
-// Приклади відео. Покласти файл у assets/video/ і вписати шлях у src, напр. src:"assets/video/expert.mp4"
+// Приклади відео: файл .mp4 (H.264) і обкладинка .jpg лежать у assets/video/
 const VIDEOS = [
-  {title:"Експертні рілс",  text:"з динамічними субтитрами",    src:""},
-  {title:"Сторітелінг",     text:"ролики, які додивляються",    src:""},
-  {title:"Динамічний монтаж",text:"під біт і з саунд-дизайном", src:""},
-  {title:"Анімаційні ролики",text:"як у брендів та блогерів",   src:""},
-  {title:"Відео з ШІ",      text:"оживлені фото та AI-вставки", src:""},
+  {title:"Експертні рілс",  text:"з динамічними субтитрами", file:"expert"},
+  {title:"Рілс для бізнесу",text:"з анімацією та вставками", file:"business"},
 ];
 // Заявки йдуть у ту саму Google-форму, що й зараз
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeRiGAPM5VqLTH-KC206QoYwQ4frxJ9ZI2LeaoRUbiEdNdoEQ/formResponse";
 const DEMO = location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
 
 document.getElementById("reel").innerHTML = VIDEOS.map(v => `
-  <div class="phone"><div class="screen">${v.src
-    ? `<video src="${v.src}" muted loop playsinline autoplay controls preload="metadata"></video>`
-    : `<div class="ph"><i></i><span>тут буде відео</span></div>`}</div>
+  <div class="phone"><div class="screen">
+    <video src="assets/video/${v.file}.mp4" poster="assets/video/${v.file}.jpg" controls playsinline preload="none"></video></div>
     <h3>${v.title}</h3><p>${v.text}</p></div>`).join("");
+document.getElementById("reel").addEventListener("play", e =>
+  document.querySelectorAll("#reel video").forEach(v => v !== e.target && v.pause()), true);
 
 const dlg = document.getElementById("dlg"), form = document.getElementById("form");
 const steps = [...form.querySelectorAll(".step")], next = document.getElementById("next"),
