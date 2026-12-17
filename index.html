@@ -261,7 +261,8 @@ fieldset{border:0}
       <div class="step on">
         <h2>Давай знайомитись</h2><p class="sub">Крок 1 із 4</p>
         <div class="f"><label for="q1">Твоє імʼя ☺️🙌🏻</label><input id="q1" type="text" name="entry.1692024709" autocomplete="given-name" required><div class="err">Напиши, як тебе звати</div></div>
-        <div class="f"><label for="q2">Електронна пошта</label><input id="q2" type="email" name="emailAddress" autocomplete="email" required><div class="err">Перевір, будь ласка, пошту</div></div>
+        <!-- Google-форма вимагає пошту. На сайті її не питаємо, тому підставляємо технічну адресу -->
+        <input type="hidden" name="emailAddress" value="zaiavka-z-saitu@example.com">
         <div class="f"><label for="q3">Нік в Instagram 💭</label><input id="q3" type="text" name="entry.101128697" placeholder="@nickname" autocapitalize="off" required><div class="err">Залиш свій нік в Instagram</div></div>
         <div class="f"><label for="q4">Нік в Telegram 💭</label><input id="q4" type="text" name="entry.1129376764" placeholder="@nickname" autocapitalize="off" required><div class="err">Залиш свій нік в Telegram, ми напишемо туди</div></div>
       </div>
